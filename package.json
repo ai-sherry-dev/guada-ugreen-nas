@@ -1,0 +1,16 @@
+{
+  "name": "guada-plugin-ugreen-nas",
+  "version": "0.2.0",
+  "private": true,
+  "description": "GuaDa plugin: UGREEN NAS (UGOS Pro) OpenCLI connector",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/",
+    "check": "node --check index.js && node --check lib/config.js && node --check lib/store.js && node --check lib/opencli.js && node --check lib/protobuf.js && node --check lib/tools.js && node --check lib/capabilities.js && node --check lib/paths.js",
+    "build": "npm --prefix frontend run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "guada-plugin-ugreen-nas-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.3",
+    "vite": "^7.3.0",
+    "vue": "^3.5.21"
+  }
+}

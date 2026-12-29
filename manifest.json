@@ -1,0 +1,16 @@
+{
+  "id": "ugreen-nas",
+  "name": "绿联 NAS",
+  "version": "0.2.0",
+  "description": "绿联 NAS（UGOS Pro）连接器：单个 ugreen_run 工具让模型写脚本直接调 OpenCLI，覆盖文件、存储、任务指标、Docker、下载、应用、控制面板与全局搜索（101 个已声明方法 / 70 项权限）",
+  "author": "ai-sherry-dev",
+  "category": "user",
+  "main": "index.js",
+  "apiVersion": 6,
+  "icon": "assets/icon.png",
+  "permissions": ["net", "fs", "http"],
+  "entries": {
+    "backend": "index.js",
+    "frontend": "frontend/dist"
+  }
+}
