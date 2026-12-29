@@ -283,6 +283,40 @@ onMounted(load)
 
 <template>
   <div class="space-y-8">
+    <!-- 使用说明（放最前：先看怎么用，再配参数） -->
+    <div>
+      <h3 class="text-sm font-semibold text-gray-900 dark:text-[#e8e9ed] mb-3">使用说明</h3>
+      <GdCollapse v-model="openPanels" name="usage">
+        <template #title>
+          <span class="text-sm text-gray-900 dark:text-[#e8e9ed]">怎么开始、怎么用、有哪些限制</span>
+        </template>
+        <div class="flex flex-col gap-2 text-xs leading-relaxed text-gray-500 dark:text-[#8b8d95]">
+          <p class="m-0">
+            <span class="text-gray-900 dark:text-[#e8e9ed]">① 拿到令牌</span>：绿联云桌面客户端 → 个人中心 → 本地账号 →
+            访问与授权 → 访问令牌。按应用分组勾选权限，勾得越少模型能做的越少；完整值只显示一次。
+          </p>
+          <p class="m-0">
+            <span class="text-gray-900 dark:text-[#e8e9ed]">② 填完即可用</span>：下面填好地址与令牌（失焦自动保存）后，
+            回对话直接说需求即可，不需要再点任何按钮。「测试连接」「读取已装应用」只是验证手段。
+          </p>
+          <p class="m-0">
+            <span class="text-gray-900 dark:text-[#e8e9ed]">③ 常用说法</span>：「看下 /volume1/NAS 有什么，按大小排前 5」
+            「列出正在跑的容器，给我最近 50 行日志」「volume1 快满了吗」。模型会先查技能
+            <code>ugreen-cli</code> 的方法与字段，再执行脚本。
+          </p>
+          <p class="m-0">
+            <span class="text-gray-900 dark:text-[#e8e9ed]">④ 要写入先切读写</span>：默认只读只放行查询；写文件、装应用、
+            动容器需要把访问模式切到「读写」，且脚本带 confirm 时模型会先征求你同意。
+          </p>
+          <p class="m-0">
+            <span class="text-gray-900 dark:text-[#e8e9ed]">⑤ 已知限制</span>：UGOS 不允许通过 OpenCLI 写个人文件夹
+            （/volume1/homes/&lt;用户&gt;），写文件请用共享目录；方法表随插件打包（101 个已声明方法 / 70 项权限），
+            令牌没勾的权限调用时会被拒绝并指出缺哪项；NAS 新装应用后需插件更新到含其方法表的版本才能调用。
+          </p>
+        </div>
+      </GdCollapse>
+    </div>
+
     <!-- 概览 -->
     <div>
       <h3 class="text-sm font-semibold text-gray-900 dark:text-[#e8e9ed] mb-3">绿联 NAS（UGOS Pro）</h3>
